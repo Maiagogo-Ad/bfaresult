@@ -24,10 +24,8 @@
         }
         .login-overlay {
             position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
             background: linear-gradient(145deg, #2c190e, #1a0f08);
             z-index: 20000;
             display: flex;
@@ -104,9 +102,7 @@
         .grid-item {
             background-color: var(--accent); color: var(--text-dark); padding: 18px 8px; border-radius: 20px;
             display: flex; flex-direction: column; align-items: center; border: none; font-weight: 700; cursor: pointer; gap: 8px;
-            font-size: 0.9rem;
-            transition: all 0.15s;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            font-size: 0.9rem; transition: all 0.15s; box-shadow: 0 4px 8px rgba(0,0,0,0.1);
         }
         .grid-item i { font-size: 1.8rem; color: #3d2314; }
         .form-group { margin-bottom: 16px; }
@@ -139,7 +135,7 @@
         .student-card.hidden { display: none; }
         .mark-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
         .btn-box { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
-        .btn { padding: 12px; border-radius: 40px; border: none; cursor: pointer; font-weight: 700; display: flex; align-items: center; justify-content: justify; gap: 8px; font-size: 0.9rem; transition: 0.2s; }
+        .btn { padding: 12px; border-radius: 40px; border: none; cursor: pointer; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 0.9rem; transition: 0.2s; }
         .btn-wheat { background-color: var(--accent); color: var(--text-dark); }
         .btn-outline { background: transparent; color: var(--text-light); border: 2px solid var(--accent); }
         .btn-full { grid-column: span 2; }
@@ -153,64 +149,189 @@
         .modal-content { max-width: 900px; margin: 16px auto; background: #fdfbf7; border-radius: 20px; padding: 16px; position: relative; }
         .close-modal { position: absolute; top: 10px; right: 18px; font-size: 32px; cursor: pointer; color: #3d2314; }
 
-        /* Enhanced Result Card Styling */
+        /* ===== BEAUTIFIED RESULT CARD ===== */
         .result-card {
             background: #ffffff;
             color: #2b1a0e;
-            font-family: 'Segoe UI', Arial, sans-serif;
-            padding: 24px;
-            border-radius: 12px;
-            border: 2px solid #3d2314;
+            font-family: 'Segoe UI', 'Georgia', Arial, sans-serif;
+            padding: 28px 26px;
+            border-radius: 16px;
+            border: 3px double #3d2314;
             max-width: 100%;
             margin: 0 auto 20px auto;
-            box-shadow: 0 4px 15px rgba(61, 35, 20, 0.08);
+            box-shadow: 0 8px 24px rgba(61, 35, 20, 0.12);
             font-size: 0.9rem;
-            line-height: 1.4;
+            line-height: 1.5;
             position: relative;
+            overflow: hidden;
         }
-        .result-header { 
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 16px; 
-            border-bottom: 2px solid #3d2314; 
-            padding-bottom: 12px;
+        .result-card::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #3d2314, #7a4a2a, #3d2314);
+        }
+        
+        .result-header {
             position: relative;
+            text-align: center;
+            margin-bottom: 18px;
+            border-bottom: 3px double #3d2314;
+            padding-bottom: 14px;
+            min-height: 100px;
+            width: 100%;
         }
         .header-logo {
-            width: 75px;
-            height: 75px;
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 85px !important;
+            height: 85px !important;
             object-fit: contain;
-            margin-right: 15px;
-            flex-shrink: 0;
         }
         .header-text {
-            flex-grow: 1;
+            text-align: center !important;
+            padding: 0 100px; /* keeps text away from logo overlap */
+        }
+        .header-text h1,
+        .header-text h3 {
+            text-align: center !important;
+        }
+        .header-spacer { display: none !important; }
+        .header-logo {
+            width: 85px !important;
+            height: 85px !important;
+            object-fit: contain;
+            flex: 0 0 85px !important;
+            display: block;
+        }
+        .header-text {
+            flex: 1 1 auto !important;
+            text-align: left !important;
+            min-width: 0;
+        }
+        .header-text h1 {
+            font-size: 1.45rem;
+            font-weight: 900;
+            color: #3d2314;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-family: 'Georgia', serif;
+            line-height: 1.15;
+            margin: 0 0 4px 0;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+            white-space: normal;
+            display: block !important;
+            visibility: visible !important;
+        }
+        .header-text h3 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #5a341e;
+            font-style: italic;
+            margin: 0 0 6px 0;
+            line-height: 1.2;
+            display: block !important;
+        }
+        .session-bold {
+            display: block !important;
+            width: fit-content;
+            margin: 4px auto 0 auto !important;
+            font-size: 0.8rem;
+            font-weight: 800;
+            color: #f7f1e5;
+            background: #3d2314;
+            padding: 3px 14px;
+            border-radius: 20px;
+            letter-spacing: 0.5px;
             text-align: center;
-        }
-        .header-spacer {
-            width: 75px;
+}
+        .header-spacer { display: none !important; }
+
+        .header-logo {
+            width: 85px; height: 85px;
+            object-fit: contain;
             flex-shrink: 0;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15));
         }
-        .result-header h1 { font-size: 1.35rem; font-weight: 800; margin-bottom: 4px; color: #3d2314; letter-spacing: 0.5px; text-transform: uppercase; }
-        .result-header h3 { font-size: 0.95rem; font-weight: 700; color: #5a341e; margin-bottom: 2px; }
-        .session-bold { font-size: 0.85rem; font-weight: 700; color: #3d2314; }
-        .info-table-bw { width: 100%; border-collapse: collapse; margin: 12px 0; border: 1.5px solid #3d2314; font-size: 0.8rem; }
-        .info-table-bw td { border: 1px solid #3d2314; padding: 6px 10px; vertical-align: middle; }
-        .info-table-bw td:nth-child(odd) { font-weight: 700; background: #f7f1e5; color: #3d2314; width: 18%; }
-        .results-table-bw { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.78rem; border: 1.5px solid #3d2314; }
-        .results-table-bw th, .results-table-bw td { border: 1px solid #3d2314; padding: 6px 8px; text-align: center; }
-        .results-table-bw th { background: #3d2314; color: #f7f1e5; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
-        .results-table-bw tr:nth-child(even) { background-color: #fcfbfa; }
-        .results-table-bw td:first-child { text-align: left; font-weight: 600; padding-left: 10px; }
-        .summary-section { margin: 12px 0; padding: 8px 12px; border: 1.5px solid #3d2314; background: #f7f1e5; font-size: 0.82rem; border-radius: 4px; }
-        .summary-grid { display: flex; justify-content: space-around; flex-wrap: wrap; gap: 8px; }
-        .summary-grid span strong { color: #3d2314; font-weight: 800; }
-        .teacher-remark { text-align: center; margin: 12px 0; font-size: 0.85rem; padding: 8px; border: 1px dashed #3d2314; background: #fffdfa; border-radius: 4px; }
-        .signature-area-bw { display: flex; justify-content: space-between; margin-top: 16px; padding-top: 12px; border-top: 1.5px solid #3d2314; font-size: 0.75rem; flex-wrap: wrap; gap: 12px; }
-        .signature-line { text-align: center; min-width: 140px; }
-        .signature-line strong { font-weight: 800; color: #3d2314; }
-        .next-term { margin-top: 10px; text-align: center; font-size: 0.75rem; font-weight: 600; color: #5a341e; border-top: 1px dashed #3d2314; padding-top: 8px; }
+        .header-text { flex-grow: 1; text-align: center; }
+        .header-spacer { width: 85px; flex-shrink: 0; }
+        .result-header h1 {
+            font-size: 1.45rem; font-weight: 900; margin-bottom: 6px;
+            color: #3d2314; letter-spacing: 1px; text-transform: uppercase;
+            font-family: 'Georgia', serif;
+        }
+        .result-header h3 { font-size: 1rem; font-weight: 700; color: #5a341e; margin-bottom: 4px; font-style: italic; }
+        .session-bold {
+            display: inline-block; font-size: 0.85rem; font-weight: 800;
+            color: #f7f1e5; background: #3d2314; padding: 3px 14px;
+            border-radius: 20px; letter-spacing: 0.5px; margin-top: 4px;
+        }
+        .info-table-bw {
+            width: 100%; border-collapse: collapse; margin: 14px 0;
+            border: 2px solid #3d2314; font-size: 0.82rem;
+            border-radius: 6px; overflow: hidden;
+        }
+        .info-table-bw td { border: 1px solid #b8a58c; padding: 8px 12px; vertical-align: middle; }
+        .info-table-bw td:nth-child(odd) {
+            font-weight: 800; background: linear-gradient(180deg, #f7f1e5, #ede3d0);
+            color: #3d2314; width: 18%; letter-spacing: 0.3px;
+        }
+        .results-table-bw {
+            width: 100%; border-collapse: collapse; margin: 14px 0;
+            font-size: 0.78rem; border: 2px solid #3d2314;
+            border-radius: 6px; overflow: hidden;
+        }
+        .results-table-bw th, .results-table-bw td { border: 1px solid #b8a58c; padding: 7px 8px; text-align: center; }
+        .results-table-bw th {
+            background: linear-gradient(180deg, #3d2314, #5a341e); color: #f7f1e5;
+            font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px; font-size: 0.72rem;
+        }
+        .results-table-bw tr:nth-child(even) { background-color: #faf6ee; }
+        .results-table-bw tr:hover { background-color: #f0e6d3; }
+        .results-table-bw td:first-child { text-align: left; font-weight: 700; padding-left: 12px; color: #3d2314; }
+        .summary-section {
+            margin: 14px 0; padding: 12px 16px;
+            border: 2px solid #3d2314;
+            background: linear-gradient(135deg, #f7f1e5, #ede3d0);
+            font-size: 0.85rem; border-radius: 8px;
+            box-shadow: inset 0 1px 3px rgba(61,35,20,0.08);
+        }
+        .summary-grid { display: flex; justify-content: space-around; flex-wrap: wrap; gap: 10px; }
+        .summary-grid span { color: #3d2314; }
+        .summary-grid span strong { color: #3d2314; font-weight: 900; font-size: 1rem; }
+        .teacher-remark {
+            text-align: center; margin: 14px 0; font-size: 0.88rem;
+            padding: 12px 16px; border: 2px dashed #7a4a2a;
+            background: linear-gradient(135deg, #fffdfa, #f9f2e2);
+            border-radius: 8px; color: #3d2314; font-weight: 600; letter-spacing: 0.3px;
+        }
+        .teacher-remark strong { color: #5a341e; font-weight: 900; }
+        .signature-area-bw {
+            display: flex; justify-content: space-between; margin-top: 22px;
+            padding-top: 16px; border-top: 2px solid #3d2314;
+            font-size: 0.78rem; flex-wrap: wrap; gap: 16px;
+        }
+        .signature-line { text-align: center; min-width: 160px; color: #5a341e; }
+        .signature-line strong {
+            display: block; font-weight: 900; color: #3d2314; margin-bottom: 6px;
+            font-size: 0.8rem; letter-spacing: 0.4px; text-transform: uppercase;
+        }
+        .next-term {
+            margin-top: 12px; text-align: center; font-size: 0.78rem; font-weight: 700;
+            color: #3d2314; background: #f7f1e5; border: 1px dashed #7a4a2a;
+            padding: 8px 12px; border-radius: 20px; letter-spacing: 0.4px;
+        }
+        .logo-placeholder {
+            width: 85px; height: 85px;
+            background: linear-gradient(135deg, #f7f1e5, #e8dcc4);
+            border: 2px solid #3d2314; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 38px; color: #3d2314; margin-right: 15px;
+            flex-shrink: 0; box-shadow: 0 3px 8px rgba(61,35,20,0.15);
+        }
 
         .student-selector-dropdown { margin-bottom: 12px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
         .student-selector-dropdown select { background: #f5efe6; color: #3d2314; padding: 6px 12px; border-radius: 40px; border: 1px solid #3d2314; flex: 2; min-width: 140px; font-size: 0.8rem; }
@@ -225,106 +346,192 @@
         }
         .btn-print:hover { background: #5a341e; }
         .import-export-section {
-            background: var(--white-glass);
-            border-radius: 16px;
-            padding: 16px;
-            margin-bottom: 16px;
-            border: 1px solid rgba(247, 241, 229, 0.15);
+            background: var(--white-glass); border-radius: 16px; padding: 16px;
+            margin-bottom: 16px; border: 1px solid rgba(247, 241, 229, 0.15);
         }
-        .import-export-section h3 {
-            color: var(--accent);
-            margin-bottom: 12px;
-            font-size: 0.95rem;
-        }
-        .import-export-buttons {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-        }
+        .import-export-section h3 { color: var(--accent); margin-bottom: 12px; font-size: 0.95rem; }
+        .import-export-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
         .btn-import-export {
-            padding: 10px;
-            border-radius: 40px;
-            border: none;
-            cursor: pointer;
-            font-weight: 700;
-            font-size: 0.85rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
+            padding: 10px; border-radius: 40px; border: none; cursor: pointer;
+            font-weight: 700; font-size: 0.85rem;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
         }
         .btn-export { background: #5a341e; color: white; }
         .btn-import { background: var(--accent); color: var(--text-dark); }
-        .file-input-wrapper {
-            display: none;
-            margin-top: 10px;
-        }
+        .file-input-wrapper { display: none; margin-top: 10px; }
         .file-input-wrapper.show { display: block; }
         .file-input-wrapper input[type="file"] {
-            background: rgba(247,241,229,0.1);
-            padding: 10px;
-            border-radius: 16px;
-            border: 1px dashed var(--accent);
-            color: var(--accent);
-            width: 100%;
-        }
-        .logo-placeholder {
-            width: 75px;
-            height: 75px;
-            background: #f7f1e5;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 32px;
-            color: #3d2314;
-            margin-right: 15px;
-            flex-shrink: 0;
+            background: rgba(247,241,229,0.1); padding: 10px;
+            border-radius: 16px; border: 1px dashed var(--accent);
+            color: var(--accent); width: 100%;
         }
         @media (max-width: 640px) {
-            .result-card { padding: 14px; }
-            .header-logo { width: 50px; height: 50px; margin-right: 8px; }
+            .result-card { padding: 16px 14px; }
+            .header-logo { width: 55px; height: 55px; }
             .header-spacer { width: 0; display: none; }
-            .result-header h1 { font-size: 0.95rem; }
+            .result-header h1 { font-size: 1rem; }
             .result-header h3 { font-size: 0.8rem; }
-            .results-table-bw th, .results-table-bw td { padding: 4px 3px; font-size: 0.65rem; }
-            .info-table-bw td { padding: 4px; font-size: 0.68rem; }
+            .results-table-bw th, .results-table-bw td { padding: 5px 4px; font-size: 0.66rem; }
+            .info-table-bw td { padding: 5px; font-size: 0.7rem; }
+            .logo-placeholder { width: 55px; height: 55px; font-size: 24px; }
+            .session-bold { font-size: 0.75rem; padding: 2px 10px; }
             .import-export-buttons { grid-template-columns: 1fr; }
-            .logo-placeholder { width: 50px; height: 50px; font-size: 22px; margin-right: 8px; }
         }
         @media print {
-            body { background: white; padding: 0; margin: 0; }
-            #loginOverlay, .logout-corner, .container > .page:not(#resultModal), 
-            .modal-content .close-modal, .student-selector-dropdown, .print-btn-group,
-            .btn, .btn-print, .btn-wheat, .btn-outline, #printResultsBtn { display: none !important; }
-            .modal { display: block !important; position: static !important; background: white !important; padding: 0; }
-            .modal-content { box-shadow: none !important; border: none; padding: 0; margin: 0; border-radius: 0; }
-            .result-card { 
-                border: 2px solid #3d2314; 
-                box-shadow: none; 
-                page-break-after: always; 
-                page-break-inside: avoid;
-                margin: 0 auto;
-                width: 100%;
-                max-width: 100%;
-                padding: 20px;
-                font-size: 0.85rem;
-                line-height: 1.4;
-            }
-            .result-card:last-child { page-break-after: avoid; }
-            .results-container { max-width: 100%; }
-            .info-table-bw td, .info-table-bw th { border-color: #3d2314 !important; font-size: 0.8rem; padding: 5px 8px; }
-            .results-table-bw th, .results-table-bw td { border-color: #3d2314 !important; font-size: 0.75rem; padding: 5px 6px; }
-            .summary-section { font-size: 0.8rem; }
-            .teacher-remark { font-size: 0.82rem; }
-            .signature-area-bw { font-size: 0.75rem; }
-            .next-term { font-size: 0.75rem; }
-            .header-logo { width: 65px; height: 65px; }
-            .result-header h1 { font-size: 1.3rem; }
-            .result-header h3 { font-size: 0.95rem; }
-            .session-bold { font-size: 0.85rem; }
-            .logo-placeholder { width: 65px; height: 65px; font-size: 28px; }
+        /* Reset page */
+        @page { margin: 12mm; }
+        html, body { 
+            background: #ffffff !important; 
+            padding: 0 !important; 
+            margin: 0 !important; 
         }
+        
+        /* Hide everything except the result card */
+        #loginOverlay, 
+        .logout-corner, 
+        .container, 
+        .close-modal, 
+        .student-selector-dropdown, 
+        .print-btn-group,
+        .btn, .btn-print, .btn-wheat, .btn-outline, 
+        #printResultsBtn { 
+            display: none !important; 
+        }
+        
+        /* The modal is the only thing that shows */
+        .modal {
+            display: block !important;
+            position: static !important;
+            background: #ffffff !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            width: 100% !important;
+            height: auto !important;
+            overflow: visible !important;
+        }
+        
+        /* Kill the brown/cream wrapper box */
+        .modal-content {
+            background: #ffffff !important;
+            box-shadow: none !important;
+            border: none !important;
+            border-radius: 0 !important;
+            padding: 0 !important;
+            margin: 0 !important;
+            max-width: 100% !important;
+            width: 100% !important;
+        }
+        
+        /* Results container — no wrapper box */
+        .results-container {
+            background: transparent !important;
+            max-width: 100% !important;
+            padding: 0 !important;
+            margin: 0 !important;
+        }
+        
+        /* Each result card */
+        .result-card { 
+            border: 4px double #000 !important;
+            box-shadow: none !important;
+            page-break-after: always;
+            page-break-inside: avoid;
+            margin: 0 auto !important;
+            width: 100% !important;
+            max-width: 100% !important;
+            padding: 20px !important;
+            font-size: 0.85rem;
+            line-height: 1.4;
+            color: #000 !important;
+            background: #ffffff !important;
+        }
+        .result-card:last-child { page-break-after: avoid; }
+        .result-card::before { display: none !important; }
+        
+        /* Tables — bold black borders */
+        .info-table-bw {
+            border: 3px solid #000 !important;
+        }
+        .info-table-bw td, .info-table-bw th {
+            border: 2px solid #000 !important;
+            font-size: 0.8rem;
+            padding: 6px 8px;
+            color: #000 !important;
+        }
+        .info-table-bw td:nth-child(odd) {
+            background: #ece3d2 !important;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+        .results-table-bw {
+            border: 3px solid #000 !important;
+        }
+        .results-table-bw th, .results-table-bw td {
+            border: 2px solid #000 !important;
+            font-size: 0.75rem;
+            padding: 6px;
+            color: #000 !important;
+        }
+        .results-table-bw th {
+            background: #3d2314 !important;
+            color: #fff !important;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+            font-weight: 900 !important;
+        }
+        
+        /* Section boxes */
+        .summary-section {
+            border: 2.5px solid #000 !important;
+            font-size: 0.8rem;
+            background: #ece3d2 !important;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+        .teacher-remark {
+            border: 2.5px dashed #000 !important;
+            font-size: 0.82rem;
+            background: #ffffff !important;
+        }
+        .signature-area-bw {
+            border-top: 3px solid #000 !important;
+            font-size: 0.75rem;
+        }
+        .next-term {
+            border: 2px dashed #000 !important;
+            font-size: 0.75rem;
+            background: #ffffff !important;
+        }
+        
+        /* Header */
+        .header-logo { width: 65px !important; height: 65px !important; }
+        .result-header {
+            border-bottom: 3px double #000 !important;
+        }
+        .result-header h1 { 
+            font-size: 1.3rem !important; 
+            color: #000 !important; 
+            text-align: center !important;
+        }
+        .result-header h3 { 
+            font-size: 0.95rem !important; 
+            color: #000 !important; 
+            text-align: center !important;
+        }
+        .session-bold {
+            font-size: 0.85rem;
+            background: #3d2314 !important;
+            color: #fff !important;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+            margin: 4px auto 0 auto !important;
+        }
+        .logo-placeholder { 
+            width: 65px !important; 
+            height: 65px !important; 
+            font-size: 28px !important; 
+        }
+    }
     </style>
 </head>
 <body>
@@ -386,12 +593,12 @@
                         <option value="Primary 4">Primary 4</option>
                         <option value="Primary 5">Primary 5</option>
                         <option value="Primary 6">Primary 6</option>
-                        <option value="Primary 6">JSS 1</option>
-                        <option value="Primary 6">JSS 2</option>
-                        <option value="Primary 6">JSS 3</option>
-                        <option value="Primary 6">SSS 1</option>
-                        <option value="Primary 6">SSS 2</option>
-                        <option value="Primary 6">SSS 3</option>
+                        <option value="JSS 1">JSS 1</option>
+                        <option value="JSS 2">JSS 2</option>
+                        <option value="JSS 3">JSS 3</option>
+                        <option value="SSS 1">SSS 1</option>
+                        <option value="SSS 2">SSS 2</option>
+                        <option value="SSS 3">SSS 3</option>
                     </select>
                 </div>
                 <div class="form-group"><label>Department</label><input type="text" id="school_dept" placeholder="Science/Arts"></div>
@@ -587,12 +794,8 @@
         let studentCount = data.students.length;
         let subjectCount = data.subjects.length;
         
-        // Clean up marks for removed subjects and students
         for(let sub in marksData) {
-            if(parseInt(sub) >= subjectCount) {
-                // Subject was removed, skip it
-                continue;
-            }
+            if(parseInt(sub) >= subjectCount) continue;
             newMarksData[sub] = {};
             let newIdx = 0;
             for(let oldIdx in marksData[sub]) {
@@ -628,10 +831,6 @@
         document.getElementById('loginOverlay').style.display = 'flex'; 
         if(window.chartInstance) window.chartInstance.destroy(); 
     }
-    function getLogoHTML() {
-    // Try to load logo.png, fallback to school icon if not available
-    return `<img src="logo.png" alt="School Logo" class="header-logo" onerror="this.style.display='none';this.parentElement.innerHTML='<div class=\'logo-placeholder\'><i class=\'fas fa-graduation-cap\'></i></div>';">`;
-    }
     
     function calculateGrade(total) { if(total>=70) return 'A'; if(total>=60) return 'B'; if(total>=50) return 'C'; if(total>=40) return 'D'; if(total>=30) return 'E'; return 'F'; }
     function getRemark(grade) { const r={A:'Excellent',B:'Very Good',C:'Good',D:'Pass', E:'Weak Pass', F:'Fail'}; return r[grade]; }
@@ -648,10 +847,7 @@
     
     function getStudentsSortedByPerformance() { 
         let studentsWithAvg = data.students.map((student, idx) => ({ 
-            idx, 
-            name: student.name, 
-            gender: student.gender, 
-            average: getStudentAverage(idx) 
+            idx, name: student.name, gender: student.gender, average: getStudentAverage(idx) 
         })); 
         studentsWithAvg.sort((a,b) => b.average - a.average); 
         return studentsWithAvg; 
@@ -739,10 +935,7 @@
         data[type].splice(selection[type],1); 
         selection[type]=-1; 
         localStorage.setItem(`bfa_${type}`, JSON.stringify(data[type]));
-        
-        // Clean up marks data when removing subjects or students
         cleanupMarksData();
-        
         if(type === 'students') {
             if(document.getElementById('entryPage').classList.contains('active-page')) {
                 renderMarkCards();
@@ -970,8 +1163,8 @@
     let currentSelectedStudentId = -1;
     
     function getLogoHTML() {
-        // Try to load logo.png, fallback to school icon if not available
-        return `<img src="logo.png" alt="School Logo" class="header-logo" onerror="this.style.display='none';this.parentElement.innerHTML='<div class=\\'logo-placeholder\\'><i class=\\'fas fa-graduation-cap\\'></i></div>';">`;
+    return `<img src="logo.png" alt="School Logo" class="header-logo"
+        onerror="this.onerror=null; this.outerHTML='<div class=\'logo-placeholder\'><i class=\'fas fa-graduation-cap\'></i></div>';" />`;
     }
     
     function generateResultForStudent(studentIdx) {
@@ -991,10 +1184,9 @@
         let teacherRemark = average < 40 ? "Fail" : average < 45 ? "Weak Pass" : average < 50 ? "Pass" : average < 60 ? "Good" : average < 70 ? "Very Good" : "Excellent";
         let position = getStudentPosition(studentIdx);
         let nextTermInfo = school.begin ? `Next Term Begins: ${formatDateDMY(school.begin)}` : 'Next Term Begins: __________';
-        let sessionDisplay = school.sess ? `${school.sess} Academic Session` : 'Academic Session';
+        let sessionDisplay = school.sess ? `BRIGHT FUTURE A Academic Session` : 'Academic Session';
         
-        // Get school name from saved data or use default
-        let schoolName = school.stud || DEFAULT_SCHOOL_NAME || 'BRIGHT FUTURE ACADEMY';
+        let schoolName = (school.stud && school.stud.trim()) ? school.stud.trim() : DEFAULT_SCHOOL_NAME;
         
         let html = `<div class="result-card" id="resultCard_${studentIdx}">
             <div class="result-header">
@@ -1143,7 +1335,6 @@
     window.toggleImport = toggleImport;
     window.importAllData = importAllData;
     
-    // Clean up marks data on load to ensure consistency
     cleanupMarksData();
 </script>
 </body>
