@@ -133,7 +133,7 @@
         .search-student-bar input { background: rgba(247, 241, 229, 0.15); border-radius: 40px; padding: 10px 16px; width: 100%; border: 1px solid var(--accent); color: white; }
         .student-card { background: var(--white-glass); padding: 14px; border-radius: 18px; margin-bottom: 12px; border: 1px solid rgba(247, 241, 229, 0.08); }
         .student-card.hidden { display: none; }
-        .mark-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+        .mark-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 12px; }
         .btn-box { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
         .btn { padding: 12px; border-radius: 40px; border: none; cursor: pointer; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 0.9rem; transition: 0.2s; }
         .btn-wheat { background-color: var(--accent); color: var(--text-dark); }
@@ -837,8 +837,8 @@
     function getStudentAverage(studentIdx) { 
         let total=0,count=0; 
         for(let sub=0;sub<data.subjects.length;sub++){ 
-            let m=(marksData[sub]&&marksData[sub][studentIdx])?marksData[sub][studentIdx]:{ca1:0,ca2:0,exam:0}; 
-            total+=(Number(m.ca1)||0)+(Number(m.ca2)||0)+(Number(m.exam)||0); 
+            let m=(marksData[sub]&&marksData[sub][studentIdx])?marksData[sub][studentIdx]:{ca1:0,ca2:0,assignment:0,exam:0}; 
+            total+=(Number(m.ca1)||0)+(Number(m.ca2)||0)+(Number(m.assignment)||0)+(Number(m.exam)||0); 
             count++;
         } 
         return count?total/count:0;
@@ -1019,12 +1019,12 @@
         let list = document.getElementById('markList'); 
         list.innerHTML = ""; 
         data.students.forEach((st, idx) => { 
-            let ex = (marksData[activeSubIdx] && marksData[activeSubIdx][idx]) ? marksData[activeSubIdx][idx] : { ca1: '', ca2: '', exam: '' }; 
+            let ex = (marksData[activeSubIdx] && marksData[activeSubIdx][idx]) ? marksData[activeSubIdx][idx] : { ca1: '', ca2: '', assignment: '', exam: '' }; 
             let card = document.createElement('div'); 
             card.className = 'student-card'; 
             card.setAttribute('data-student-name', st.name.toLowerCase()); 
             card.setAttribute('data-student-index', idx);
-            card.innerHTML = `<strong>${st.name}</strong><div class="mark-row"><div><small>CA1(20)</small><input type="number" class="ca1-input" value="${ex.ca1}" onchange="checkLimit(this,20)"></div><div><small>CA2(20)</small><input type="number" class="ca2-input" value="${ex.ca2}" onchange="checkLimit(this,20)"></div><div><small>Exam(60)</small><input type="number" class="exam-input" value="${ex.exam}" onchange="checkLimit(this,60)"></div></div>`; 
+            card.innerHTML = `<strong>${st.name}</strong><div class="mark-row"><div><small>CA1(15)</small><input type="number" class="ca1-input" value="${ex.ca1}" onchange="checkLimit(this,15)"></div><div><small>CA2(15)</small><input type="number" class="ca2-input" value="${ex.ca2}" onchange="checkLimit(this,15)"></div><div><small>Assignment(10)</small><input type="number" class="assignment-input" value="${ex.assignment}" onchange="checkLimit(this,10)"></div><div><small>Exam(60)</small><input type="number" class="exam-input" value="${ex.exam}" onchange="checkLimit(this,60)"></div></div>`; 
             list.appendChild(card); 
         }); 
     }
@@ -1051,9 +1051,10 @@
         for(let i=0;i<cards.length;i++){ 
             let ca1=cards[i].querySelector('.ca1-input')?.value||0; 
             let ca2=cards[i].querySelector('.ca2-input')?.value||0; 
+            let assignment=cards[i].querySelector('.assignment-input')?.value||0; 
             let exam=cards[i].querySelector('.exam-input')?.value||0; 
             if(!marksData[activeSubIdx]) marksData[activeSubIdx]={}; 
-            marksData[activeSubIdx][i]={ca1:Number(ca1),ca2:Number(ca2),exam:Number(exam)}; 
+            marksData[activeSubIdx][i]={ca1:Number(ca1),ca2:Number(ca2),assignment:Number(assignment),exam:Number(exam)}; 
         } 
         localStorage.setItem('bfa_marks',JSON.stringify(marksData)); 
         alert(`Saved ${data.subjects[activeSubIdx]}`); 
@@ -1064,9 +1065,10 @@
         for(let i=0;i<cards.length;i++){ 
             let ca1=cards[i].querySelector('.ca1-input')?.value||0; 
             let ca2=cards[i].querySelector('.ca2-input')?.value||0; 
+            let assignment=cards[i].querySelector('.assignment-input')?.value||0; 
             let exam=cards[i].querySelector('.exam-input')?.value||0; 
             if(!marksData[activeSubIdx]) marksData[activeSubIdx]={}; 
-            marksData[activeSubIdx][i]={ca1:Number(ca1),ca2:Number(ca2),exam:Number(exam)}; 
+            marksData[activeSubIdx][i]={ca1:Number(ca1),ca2:Number(ca2),assignment:Number(assignment),exam:Number(exam)}; 
         } 
         localStorage.setItem('bfa_marks',JSON.stringify(marksData)); 
     }
@@ -1101,8 +1103,8 @@
         let s=data.students[idx]; 
         let subs=[], scores=[]; 
         for(let sub=0;sub<data.subjects.length;sub++){ 
-            let m=(marksData[sub]&&marksData[sub][idx])?marksData[sub][idx]:{ca1:0,ca2:0,exam:0}; 
-            let tot=(m.ca1||0)+(m.ca2||0)+(m.exam||0); 
+            let m=(marksData[sub]&&marksData[sub][idx])?marksData[sub][idx]:{ca1:0,ca2:0,assignment:0,exam:0}; 
+            let tot=(m.ca1||0)+(m.ca2||0)+(m.assignment||0)+(m.exam||0); 
             subs.push(data.subjects[sub].length>12?data.subjects[sub].slice(0,10)+'..':data.subjects[sub]); 
             scores.push(tot); 
         } 
@@ -1174,11 +1176,11 @@
         currentSelectedStudentId = studentIdx;
         let rows = '', totalMarks = 0, subjectCount = 0;
         for(let sub=0; sub<data.subjects.length; sub++) {
-            let m = (marksData[sub] && marksData[sub][studentIdx]) ? marksData[sub][studentIdx] : {ca1:0, ca2:0, exam:0};
-            let tot = (Number(m.ca1)||0)+(Number(m.ca2)||0)+(Number(m.exam)||0);
+            let m = (marksData[sub] && marksData[sub][studentIdx]) ? marksData[sub][studentIdx] : {ca1:0, ca2:0, assignment:0, exam:0};
+            let tot = (Number(m.ca1)||0)+(Number(m.ca2)||0)+(Number(m.assignment)||0)+(Number(m.exam)||0);
             totalMarks += tot; subjectCount++;
             let grade = calculateGrade(tot);
-            rows += `<tr><td style="text-align:left; font-weight:bold;">${data.subjects[sub]}</td> <td>${m.ca1||0}</td> <td>${m.ca2||0}</td> <td>${m.exam||0}</td> <td><strong>${tot}</strong></td> <td><strong>${grade}</strong></td> <td>${getRemark(grade)}</td></tr>`;
+            rows += `<tr><td style="text-align:left; font-weight:bold;">${data.subjects[sub]}</td> <td>${m.ca1||0}</td> <td>${m.ca2||0}</td> <td>${m.assignment||0}</td> <td>${m.exam||0}</td> <td><strong>${tot}</strong></td> <td><strong>${grade}</strong></td> <td>${getRemark(grade)}</td></tr>`;
         }
         let average = subjectCount ? (totalMarks / subjectCount) : 0;
         let teacherRemark = average < 40 ? "Fail" : average < 45 ? "Weak Pass" : average < 50 ? "Pass" : average < 60 ? "Good" : average < 70 ? "Very Good" : "Excellent";
@@ -1204,7 +1206,7 @@
                 <tr><td>Class</td><td>${school.cls || ''}</td><td>Department</td><td>${school.dept || ''}</td></tr>
             </table>
             <table class="results-table-bw">
-                <thead><tr><th>Subject</th><th>CA1</th><th>CA2</th><th>Exam</th><th>Total</th><th>Grade</th><th>Remark</th></tr></thead>
+                <thead><tr><th>Subject</th><th>CA1</th><th>CA2</th><th>Assignment</th><th>Exam</th><th>Total</th><th>Grade</th><th>Remark</th></tr></thead>
                 <tbody>${rows}</tbody>
             </table>
             <div class="summary-section">
@@ -1239,11 +1241,11 @@
             let student = data.students[studentData.idx];
             let rows = '', total = 0, count = 0;
             for(let sub=0; sub<data.subjects.length; sub++) {
-                let m=(marksData[sub]&&marksData[sub][studentData.idx])?marksData[sub][studentData.idx]:{ca1:0,ca2:0,exam:0};
-                let tot=(Number(m.ca1)||0)+(Number(m.ca2)||0)+(Number(m.exam)||0);
+                let m=(marksData[sub]&&marksData[sub][studentData.idx])?marksData[sub][studentData.idx]:{ca1:0,ca2:0,assignment:0,exam:0};
+                let tot=(Number(m.ca1)||0)+(Number(m.ca2)||0)+(Number(m.assignment)||0)+(Number(m.exam)||0);
                 total+=tot; count++;
                 let grade=calculateGrade(tot);
-                rows+=`<tr><td style="text-align:left;font-weight:bold;">${data.subjects[sub]}</td><td>${m.ca1||0}</td><td>${m.ca2||0}</td><td>${m.exam||0}</td><td><strong>${tot}</strong></td><td><strong>${grade}</strong></td><td>${getRemark(grade)}</td></tr>`;
+                rows+=`<tr><td style="text-align:left;font-weight:bold;">${data.subjects[sub]}</td><td>${m.ca1||0}</td><td>${m.ca2||0}</td><td>${m.assignment||0}</td><td>${m.exam||0}</td><td><strong>${tot}</strong></td><td><strong>${grade}</strong></td><td>${getRemark(grade)}</td></tr>`;
             }
             let avg=count?total/count:0;
             let teacherRemark = avg < 40 ? "Fail" : avg < 45 ? "Weak Pass" : avg < 50 ? "Pass" : avg < 60 ? "Good" : avg < 70 ? "Very Good" : "Excellent";
@@ -1266,7 +1268,7 @@
                     <tr><td>Class</td><td>${school.cls || ''}</td><td>Department</td><td>${school.dept || ''}</td></tr>
                 </table>
                 <table class="results-table-bw">
-                    <thead><tr><th>Subject</th><th>CA1</th><th>CA2</th><th>Exam</th><th>Total</th><th>Grade</th><th>Remark</th></tr></thead>
+                    <thead><tr><th>Subject</th><th>CA1</th><th>CA2</th><th>Assignment</th><th>Exam</th><th>Total</th><th>Grade</th><th>Remark</th></tr></thead>
                     <tbody>${rows}</tbody>
                 </table>
                 <div class="summary-section">
